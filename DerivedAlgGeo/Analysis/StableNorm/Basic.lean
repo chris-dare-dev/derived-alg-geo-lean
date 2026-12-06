@@ -175,4 +175,9 @@ theorem stableNorm_mono {μ ν : G → ℝ} (hμ : IsSymmSubadditive μ) (hle : 
   le_ciInf fun k => (ciInf_le (hμ.bddBelow_succ x) k).trans
     (div_le_div_of_nonneg_right (hle _) (by positivity))
 
+/-- Scaling `μ` by `a ≥ 0` scales its stable norm. -/
+theorem stableNorm_const_mul {a : ℝ} (ha : 0 ≤ a) (x : G) :
+    stableNorm (fun y => a * μ y) x = a * stableNorm μ x := by
+  simp only [stableNorm, Real.mul_iInf_of_nonneg ha, mul_div_assoc]
+
 end StableNorm

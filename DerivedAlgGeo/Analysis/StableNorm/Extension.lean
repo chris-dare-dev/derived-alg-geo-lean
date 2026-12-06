@@ -6,6 +6,7 @@ import DerivedAlgGeo.Analysis.StableNorm.Basic
 import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Basic.Real.Pointwise
 
 /-!
 # Extending a stable norm from a lattice to a real vector space
@@ -28,6 +29,8 @@ real classes.
 -/
 
 open Filter Topology Set
+
+open scoped Pointwise
 
 namespace StableNorm
 
@@ -416,5 +419,39 @@ theorem isExtendable_extendConst (hμ : IsSymmSubadditive μ)
     IsExtendable μ ι (extendConst μ ι) :=
   have h := extendConst_spec (exists_le_mul_norm hμ hn hι)
   ⟨hμ, hn, h.2, h.1⟩
+
+omit [NormedSpace ℝ V] in
+/-- Scaling `μ` by `a ≥ 0` and the constant by `a` scales the extension. -/
+theorem extend_const_mul {a : ℝ} (ha : 0 ≤ a) (C : ℝ) (u : V) :
+    extend (fun y => a * μ y) ι (a * C) u = a * extend μ ι C u := by
+  simp only [extend, extendTerm, Real.mul_iInf_of_nonneg ha]
+  congr 1
+  funext p
+  ring
+
+omit [NormedSpace ℝ V] in
+/-- Scaling `μ` by `a > 0` scales the least constant. -/
+theorem extendConst_const_mul {a : ℝ} (ha : 0 < a) :
+    extendConst (fun y => a * μ y) ι = a * extendConst μ ι := by
+  have hset : {C : ℝ | 0 ≤ C ∧ ∀ x, a * μ x ≤ C * ‖ι x‖} =
+      a • {C : ℝ | 0 ≤ C ∧ ∀ x, μ x ≤ C * ‖ι x‖} := by
+    ext C
+    simp only [Set.mem_smul_set, Set.mem_ofPred_eq, smul_eq_mul]
+    constructor
+    · rintro ⟨hC, h⟩
+      refine ⟨C / a, ⟨div_nonneg hC ha.le, fun x => ?_⟩, mul_div_cancel₀ C ha.ne'⟩
+      rw [div_mul_eq_mul_div, le_div_iff₀ ha, mul_comm]
+      exact h x
+    · rintro ⟨D, ⟨hD, h⟩, rfl⟩
+      refine ⟨mul_nonneg ha.le hD, fun x => ?_⟩
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_left (h x) ha.le
+  rw [extendConst, hset, Real.sInf_smul_of_nonneg ha.le, smul_eq_mul, extendConst]
+
+omit [NormedSpace ℝ V] in
+/-- Scaling `μ` by `a > 0` scales its extension with the least constant. -/
+theorem stableExtend_const_mul {a : ℝ} (ha : 0 < a) (u : V) :
+    stableExtend (fun y => a * μ y) ι u = a * stableExtend μ ι u := by
+  rw [stableExtend, extendConst_const_mul ha, extend_const_mul ha.le, stableExtend]
 
 end StableNorm

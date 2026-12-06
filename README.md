@@ -73,7 +73,8 @@ placement rule and https://github.com/chris-dare-dev/derived-alg-geo-lean/wiki/A
   interfaces live here with the object they are about.
 - `DerivedAlgGeo/CategoryTheory` — abelian, bicategorical, monoidal, and site
   theory; triangulated categories with t-structures, stability conditions
-  (with the support constant and the stable norm of a stability condition),
+  (with the support constant and the stable norm of a stability condition,
+  and stability conditions modulo the action of `ℂ`),
   dg enhancements, Grothendieck groups, and Fourier--Mukai kernels.
 - `DerivedAlgGeo/Algebra` — ring, module, and polynomial algebra; sheaves of
   modules on ringed sites under `Algebra/Category/ModuleCat/Sheaf`; derived
