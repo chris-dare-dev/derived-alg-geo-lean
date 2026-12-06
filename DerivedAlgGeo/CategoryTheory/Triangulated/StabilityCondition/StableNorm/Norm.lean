@@ -174,6 +174,26 @@ theorem stableNorm_le_exp_mul (σ τ : StabilityCondition.WithClassMap C v)
         rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
     _ ≤ Real.exp ε * σ.stableNorm ι u := mul_le_mul_of_nonneg_left this (Real.exp_pos _).le
 
+/-- **Stable norms and the distance**: `ν_τ ≤ e^{d(σ, τ)} ν_σ` when the distance is finite. -/
+theorem stableNorm_le_exp_stabilityDist_mul (σ τ : StabilityCondition.WithClassMap C v)
+    (hv : Function.Surjective v) {ι : Λ →+ V} (hι : StableNorm.HasBoundedCoordinates ι)
+    (hcob : StableNorm.IsCobounded ι) (hd : stabilityDist σ τ ≠ ⊤) (u : V) :
+    τ.stableNorm ι u ≤ Real.exp (stabilityDist σ τ).toReal * σ.stableNorm ι u := by
+  set d := (stabilityDist σ τ).toReal
+  have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
+  have hev : ∀ᶠ ε in nhdsWithin d (Set.Ioi d),
+      τ.stableNorm ι u ≤ Real.exp ε * σ.stableNorm ι u := by
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    have hε0 : 0 < ε := lt_of_le_of_lt hd0 hε
+    have hlt : stabilityDist σ τ < ENNReal.ofReal ε := by
+      rw [← ENNReal.ofReal_toReal hd]
+      exact (ENNReal.ofReal_lt_ofReal_iff hε0).mpr hε
+    exact σ.stableNorm_le_exp_mul τ hv hι hcob hε0 hlt u
+  have ht : Filter.Tendsto (fun ε => Real.exp ε * σ.stableNorm ι u) (nhdsWithin d (Set.Ioi d))
+      (nhds (Real.exp d * σ.stableNorm ι u)) :=
+    ((Real.continuous_exp.tendsto d).mono_left nhdsWithin_le_nhds).mul_const _
+  exact ge_of_tendsto ht hev
+
 omit [IsTriangulated C] [NormedSpace ℝ V] in
 /-- Equal masses on every object give equal stable norms on `V`. -/
 theorem stableNorm_congr {σ τ : StabilityCondition.WithClassMap C v}
