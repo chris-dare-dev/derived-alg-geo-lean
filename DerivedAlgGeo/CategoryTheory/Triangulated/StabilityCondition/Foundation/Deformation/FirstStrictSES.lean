@@ -133,8 +133,8 @@ def admissibleStrictSubobjectOrderIso (E : s.IntervalCat C a b) :
     Slicing.IntervalCat.isStrictSubobject_of_isAdmissible C s A.1 A.2⟩
   invFun A := ⟨A.1,
     Slicing.IntervalCat.isAdmissibleSubobject_of_isStrictSubobject C A.1 A.2⟩
-  left_inv A := rfl
-  right_inv A := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
   map_rel_iff' := Iff.rfl
 
 /-- Intrinsic local finite length supplies the strict finite length required
