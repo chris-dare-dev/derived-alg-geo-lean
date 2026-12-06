@@ -15,6 +15,7 @@ import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.CentralCharg
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Walls
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Families
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification
 
 /-!
 # Stability conditions
