@@ -115,8 +115,8 @@ theorem hasSupportPropertyAlong_of_supportConstant_pos
   rw [inv_mul_eq_div, le_div_iff₀ hc, mul_comm]
   exact σ.supportConstant_mul_norm_le ι hx
 
-/-- **The stability seminorm and the norm.** If `‖ξ x‖ ≤ B ‖ι x‖` for all `x`, `B ≥ 0` and `c_σ > 0`,
-then `‖ξ‖_σ ≤ B / c_σ`. -/
+/-- **The stability seminorm and the norm.** If `‖ξ x‖ ≤ B ‖ι x‖` for all `x`, `B ≥ 0` and
+`c_σ > 0`, then `‖ξ‖_σ ≤ B / c_σ`. -/
 theorem stabilitySeminorm_le_of_norm_le (σ : StabilityCondition.WithClassMap C v)
     {ι : Λ →+ V} (hc : 0 < σ.supportConstant ι) (ξ : Λ →+ ℂ) {B : ℝ} (hB : 0 ≤ B)
     (hξ : ∀ x, ‖ξ x‖ ≤ B * ‖ι x‖) :

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
-import DerivedAlgGeo.Analysis.StableNorm
+import DerivedAlgGeo.Analysis.StableNorm.Basic
 import DerivedAlgGeo.CategoryTheory.Triangulated.GrothendieckGroup.Biproduct
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Lattice
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Mass.Subadditivity.Triangle.Consequences
