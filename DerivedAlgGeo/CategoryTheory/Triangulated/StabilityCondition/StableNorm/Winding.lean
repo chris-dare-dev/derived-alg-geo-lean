@@ -17,8 +17,9 @@ A `PhaseWindingFamily` is a family `σ_t`, `t ≥ 0`, of stability conditions su
 Gluing stability conditions along a semiorthogonal decomposition `⟨D₁, D₂⟩` with the second
 piece rotated by `t` (central charge `Z₁(E₁) + exp (i π t) Z₂(E₂)`, slicing
 `P₁(φ) ⊕ P₂(φ - t)`) gives such a family for `t` large, with `Sᵢ` stable objects of the two
-pieces: the masses add over the pieces and the phases of the second piece move with `t`. The
-gluing itself is not formalized here; the structure records what it provides.
+pieces: the masses add over the pieces and the phases of the second piece move with `t`. That
+gluing is `WindingGluingData.phaseWindingFamily` in `StabilityCondition/Gluing/`; the structure
+here records only what the results below use.
 
 For such a family the stability conditions lie in one connected component
 (`PhaseWindingFamily.mem_connectedComponent`), and the classes `x_k` of `σ_{2k}` in
