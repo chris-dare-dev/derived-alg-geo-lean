@@ -218,6 +218,13 @@ theorem isMassBounding_of_generates {G : C}
       P G → P E) : IsMassBounding v G :=
   fun E => exists_stabilityMass_le_mul_of_le (hG E)
 
+/-- A split generator (an object which generates the category up to direct summands) bounds all
+masses. -/
+theorem isMassBounding_of_splitGenerates {G : C}
+    (hG : ∀ E : C, ∀ P : ObjectProperty C, P.IsTriangulated → P.IsClosedUnderIsomorphisms →
+      P.IsStableUnderRetracts → P G → P E) : IsMassBounding v G :=
+  fun E => exists_stabilityMass_le_mul_of_le_of_retracts (hG E)
+
 omit [NormedSpace ℝ V] in
 /-- **The stable norms are bounded uniformly in units of the mass of `G`:** there is `C₀` with
 `μ̄_σ(x) ≤ C₀ m_σ(G) ‖ι x‖` for all `σ` and `x`. -/
