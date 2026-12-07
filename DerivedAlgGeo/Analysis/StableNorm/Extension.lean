@@ -365,11 +365,12 @@ def HasBoundedCoordinates (ι : Λ →+ V) : Prop :=
     ∃ n : I → ℤ, x = ∑ i, n i • b i ∧ ∑ i, (|n i| : ℝ) ≤ K * ‖ι x‖
 
 omit [NormedSpace ℝ V] in
-/-- A symmetric subadditive function homogeneous under natural numbers is bounded by a multiple
-of the norm on a lattice with bounded coordinates. -/
-theorem exists_le_mul_norm (hμ : IsSymmSubadditive μ) (hn : ∀ (n : ℕ) (x : Λ), μ (n • x) = n * μ x)
-    (hι : HasBoundedCoordinates ι) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, μ x ≤ C * ‖ι x‖ := by
-  obtain ⟨I, _, b, K, hK⟩ := hι
+/-- A symmetric subadditive function homogeneous under natural numbers is bounded by
+`max K 0 * ∑ i, μ (b i)` times the norm, for a family `b` with coordinates bounded by `K`. -/
+theorem le_mul_norm_of_coordinates (hμ : IsSymmSubadditive μ)
+    (hn : ∀ (n : ℕ) (x : Λ), μ (n • x) = n * μ x) {I : Type} [Fintype I] (b : I → Λ) {K : ℝ}
+    (hK : ∀ x : Λ, ∃ n : I → ℤ, x = ∑ i, n i • b i ∧ ∑ i, (|n i| : ℝ) ≤ K * ‖ι x‖) (x : Λ) :
+    μ x ≤ max K 0 * (∑ i, μ (b i)) * ‖ι x‖ := by
   set M : ℝ := ∑ i, μ (b i)
   have hM : 0 ≤ M := Finset.sum_nonneg fun i _ => hμ.nonneg _
   have hzero : μ 0 = 0 := by simpa using hn 0 0
@@ -379,7 +380,6 @@ theorem exists_le_mul_norm (hμ : IsSymmSubadditive μ) (hn : ∀ (n : ℕ) (x :
     · simp [natCast_zsmul, hn]
     · rw [neg_smul, hμ.neg, natCast_zsmul, hn]
       simp
-  refine ⟨max K 0 * M, mul_nonneg (le_max_right _ _) hM, fun x => ?_⟩
   obtain ⟨n, rfl, hnK⟩ := hK x
   calc μ (∑ i, n i • b i) ≤ ∑ i, μ (n i • b i) :=
         Finset.le_sum_of_subadditive μ hzero.le hμ.add_le _ _
@@ -392,6 +392,24 @@ theorem exists_le_mul_norm (hμ : IsSymmSubadditive μ) (hn : ∀ (n : ℕ) (x :
         refine mul_le_mul_of_nonneg_right (hnK.trans ?_) hM
         exact mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)
     _ = max K 0 * M * ‖ι (∑ i, n i • b i)‖ := by ring
+
+omit [NormedSpace ℝ V] in
+/-- A symmetric subadditive function homogeneous under natural numbers is bounded by a multiple
+of the norm on a lattice with bounded coordinates. -/
+theorem exists_le_mul_norm (hμ : IsSymmSubadditive μ) (hn : ∀ (n : ℕ) (x : Λ), μ (n • x) = n * μ x)
+    (hι : HasBoundedCoordinates ι) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, μ x ≤ C * ‖ι x‖ := by
+  obtain ⟨I, _, b, K, hK⟩ := hι
+  exact ⟨max K 0 * ∑ i, μ (b i),
+    mul_nonneg (le_max_right _ _) (Finset.sum_nonneg fun i _ => hμ.nonneg _),
+    le_mul_norm_of_coordinates hμ hn b hK⟩
+
+omit [NormedSpace ℝ V] in
+/-- A lattice with bounded coordinates is countable. -/
+theorem HasBoundedCoordinates.countable (hι : HasBoundedCoordinates ι) : Countable Λ := by
+  obtain ⟨I, _, b, K, hK⟩ := hι
+  refine Function.Surjective.countable (f := fun n : I → ℤ => ∑ i, n i • b i) fun x => ?_
+  obtain ⟨n, hn, -⟩ := hK x
+  exact ⟨n, hn.symm⟩
 
 /-- The least constant `C ≥ 0` with `μ x ≤ C ‖ι x‖` for all `x`. -/
 noncomputable def extendConst (μ : Λ → ℝ) (ι : Λ →+ V) : ℝ :=
