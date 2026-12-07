@@ -75,7 +75,8 @@ placement rule and https://github.com/chris-dare-dev/derived-alg-geo-lean/wiki/A
   theory; triangulated categories with t-structures, stability conditions
   (with the support constant and the stable norm of a stability condition,
   stability conditions modulo the action of `ℂ`, the compact closure of
-  their co-ordinates, and gluing along a semiorthogonal decomposition),
+  their co-ordinates with its autoequivalence action, mass additivity on
+  direct sums, and gluing along a semiorthogonal decomposition),
   dg enhancements, Grothendieck groups, and Fourier--Mukai kernels.
 - `DerivedAlgGeo/Algebra` — ring, module, and polynomial algebra; sheaves of
   modules on ringed sites under `Algebra/Category/ModuleCat/Sheaf`; derived
