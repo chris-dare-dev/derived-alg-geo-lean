@@ -86,7 +86,7 @@ theorem ofSlicing_isCompatible (σ : StabilityCondition.WithClassMap D.FullSubca
 
 /-- The support property of a stability condition of the subcategory along `ι ∘ j` gives the
 support property of the relative slicing. -/
-theorem ofSlicing_hasSupport [IsTriangulated C] {V : Type*} [NormedAddCommGroup V]
+theorem ofSlicing_hasSupport {V : Type*} [NormedAddCommGroup V]
     (σ : StabilityCondition.WithClassMap D.FullSubcategory v')
     (hj : ∀ Y : D.FullSubcategory, v (K₀.of C Y.obj) = j (v' (K₀.of _ Y)))
     {Z : Λ →+ ℂ} (hZ : ∀ x, Z (j x) = σ.Z x) {ι : Λ →+ V}

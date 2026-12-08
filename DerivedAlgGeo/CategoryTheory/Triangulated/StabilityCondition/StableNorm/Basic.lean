@@ -108,11 +108,11 @@ theorem classMasses_neg (σ : StabilityCondition.WithClassMap C v) (x : Λ) :
   ext a
   constructor
   · rintro ⟨E, hE, rfl⟩
-    refine ⟨E⟦(1 : ℤ)⟧, ?_, by simp⟩
+    refine ⟨E⟦(1 : ℤ)⟧, ?_, congrArg ENNReal.toReal (stabilityMass_shift_one σ E)⟩
     change classOf C v (E⟦(1 : ℤ)⟧) = x
     rw [classOf_shift_one, show classOf C v E = -x from hE, neg_neg]
   · rintro ⟨E, hE, rfl⟩
-    refine ⟨E⟦(1 : ℤ)⟧, ?_, by simp⟩
+    refine ⟨E⟦(1 : ℤ)⟧, ?_, congrArg ENNReal.toReal (stabilityMass_shift_one σ E)⟩
     change classOf C v (E⟦(1 : ℤ)⟧) = -x
     rw [classOf_shift_one, show classOf C v E = x from hE]
 

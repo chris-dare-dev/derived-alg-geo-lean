@@ -253,8 +253,6 @@ theorem Z₁_eq_zero : ∀ φ X, S.Q₂.P φ X → S.Z₁ (v (K₀.of C X)) = 0 
   rw [K₀.of_iso C e, S.v_obj₂]
   simp [Z₁]
 
-variable [IsTriangulated C]
-
 theorem hasSupport₁ : S.Q₁.HasSupport v S.Z₁ S.ι :=
   RelativeSlicing.ofSlicing_hasSupport (j := AddMonoidHom.inl Λ₁ Λ₂) S.σ₁ S.v_obj₁
     (fun _ => rfl) S.support₁
@@ -262,6 +260,8 @@ theorem hasSupport₁ : S.Q₁.HasSupport v S.Z₁ S.ι :=
 theorem hasSupport₂ : S.Q₂.HasSupport v S.Z₂ S.ι :=
   RelativeSlicing.ofSlicing_hasSupport (j := AddMonoidHom.inr Λ₁ Λ₂) S.σ₂ S.v_obj₂
     (fun _ => rfl) S.support₂
+
+variable [IsTriangulated C]
 
 /-- The rotation applied once to the second piece. -/
 def t₀ : ℝ := 1 - S.m

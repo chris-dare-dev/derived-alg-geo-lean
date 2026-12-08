@@ -66,7 +66,6 @@ theorem HNFiltration.mass_shift_one
     classOf_shift_one, map_neg, norm_neg]
 
 /-- Shifting an object by one does not change its HN mass. -/
-@[simp]
 theorem stabilityMass_shift_one
     (σ : StabilityCondition.WithClassMap C v) (E : C) :
     stabilityMass σ (E⟦(1 : ℤ)⟧) = stabilityMass σ E := by
@@ -91,7 +90,6 @@ theorem HNFiltration.mass_shift_neg_one
     classOf_shift_neg_one, map_neg, norm_neg]
 
 /-- Shifting an object by minus one does not change its HN mass. -/
-@[simp]
 theorem stabilityMass_shift_neg_one
     (σ : StabilityCondition.WithClassMap C v) (E : C) :
     stabilityMass σ (E⟦(-1 : ℤ)⟧) = stabilityMass σ E := by

@@ -150,14 +150,14 @@ theorem tendsto_point_cocompact_componentQuotient :
 
 omit [IsTriangulated C] in
 /-- The representatives `σ_{2k}` all have the same co-ordinates. -/
-theorem normalizedCoordinates_point {V : Type u''} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem normalizedCoordinates_point {V : Type u''} [NormedAddCommGroup V]
     {S : Type u'''} (k : ℕ) (ι : Λ →+ V) (G : C) (obj : S → C) :
     (F.σ (2 * k)).normalizedCoordinates ι G obj = (F.σ 0).normalizedCoordinates ι G obj :=
   normalizedCoordinates_eq_of_Z_eq (F.Z_two_mul k)
     (F.mass_eq _ (by positivity) _ le_rfl) ι G obj
 
 /-- The points all have the same co-ordinates. -/
-theorem coordinates_point {V : Type u''} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem coordinates_point {V : Type u''} [NormedAddCommGroup V]
     {S : Type u'''} (k : ℕ) (ι : Λ →+ V) (G : C) (obj : S → C) :
     ComplexQuotient.coordinates ι G obj (F.point k) =
       ComplexQuotient.coordinates ι G obj (F.point 0) := by
