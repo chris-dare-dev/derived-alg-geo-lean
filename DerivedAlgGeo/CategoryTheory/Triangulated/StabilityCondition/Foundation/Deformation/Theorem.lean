@@ -106,7 +106,7 @@ def deformed
     (σ.deformedSlicing C W hr0 hr1 hW hε₀ hε₀16 hWide
       hε hεhalf hε2 hε8 hsin)
     W
-    (fun ψ E hP hE => ⟨‖W (classOf C κ E)‖,
+    (fun _ E hP hE => ⟨‖W (classOf C κ E)‖,
       norm_pos_iff.mpr (σ.deformedPred_charge_ne C W hr0 hr1 hW hP hE),
       σ.deformedPred_charge_polar C W hr0 hr1 hW hP hE⟩)
   locallyFinite := σ.deformedSlicing_isLocallyFinite C W hr0 hr1 hW

@@ -424,6 +424,14 @@ jobs:
           lake build DerivedAlgGeoSweep
           lake env lean scripts/AxiomAudit.lean
 
+      - name: Cited names
+        id: cited_names
+        continue-on-error: true
+        # scripts/LedgerNames.lean checks every declaration which an external
+        # ledger of results cites by name; the axiom audit's step has built
+        # every module it imports.
+        run: lake env lean scripts/LedgerNames.lean
+
       # ---------------------------------------------------------------------
       # EVERY GATE REPORTS. This step is what makes the job fail, not the gates.
       #
@@ -467,6 +475,7 @@ jobs:
             coherent_families=${{ steps.coherent_families.outcome }}
             numerical_data=${{ steps.numerical_data.outcome }}
             axiom_audit=${{ steps.axiom_audit.outcome }}
+            cited_names=${{ steps.cited_names.outcome }}
         run: |
           set -euo pipefail
           failed=""
