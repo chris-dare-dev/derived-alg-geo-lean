@@ -33,6 +33,8 @@ extreme point and the primitivity of `s` leave room for one summand only.
 
 * `convex_unitBallFace`.
 * `eventually_isStableAt_of_mem_extremePoints`.
+* `isIsolatedInFibre_periodCoordinates_of_determines`: with determining marked objects, isolation
+  in the fibre.
 -/
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -262,6 +264,28 @@ theorem eventually_isStableAt_of_mem_extremePoints [FiniteDimensional ℝ V]
     · rw [map_smul, hZlin, congrArg (fun z => (‖τ.Z (u k)‖⁻¹ : ℝ) • z) (hw k (Finset.mem_univ _)),
         Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul,
         inv_mul_cancel₀ hpos.ne', Complex.ofReal_one, one_mul, hwφ]
+
+/-- **Determining marked objects at extreme points give isolation.** Let `τ` in the component of
+`σ₀` have the support property, and let `T` be a finite set of marked objects, each stable at
+`τ` of phase `φ t`, with primitive class `s_t` such that `s_t / |Z_τ(s_t)|` is an extreme point of
+`F_τ(φ t)`. If these objects determine `τ` in its fibre, then `τ` is isolated in its fibre for
+the co-ordinates. -/
+theorem isIsolatedInFibre_periodCoordinates_of_determines [FiniteDimensional ℝ V] [DecidableEq C]
+    (hv : Function.Surjective v) {ι : Λ →+ V} (hι : StableNorm.HasBoundedCoordinates ι)
+    (hcob : StableNorm.IsCobounded ι) (hne : ∃ x, ι x ≠ 0)
+    (hfin : ∀ R : ℝ, {x : Λ | ‖ι x‖ ≤ R}.Finite) {G : C} (hG : ¬IsZero G) (obj : S → C)
+    {σ₀ τ : StabilityCondition.WithClassMap C v} (hsupp : τ.HasSupportPropertyAlong ι)
+    {Zlin : V →ₗ[ℝ] ℂ} (hZlin : ∀ x, Zlin (ι x) = τ.Z x) (T : Finset S) (φ : S → ℝ)
+    (hT : Determines (connectedComponent σ₀) (T.image obj) τ)
+    (hS : ∀ t ∈ T, τ.slicing.IsStableAt (φ t) (obj t))
+    (hprim : ∀ t ∈ T, ∀ r : ℝ, 0 < r → r • ι (classOf C v (obj t)) ∈ ι.range → 1 ≤ r)
+    (hext : ∀ t ∈ T, ‖τ.Z (classOf C v (obj t))‖⁻¹ • ι (classOf C v (obj t)) ∈
+      (τ.unitBallFace ι Zlin (φ t)).extremePoints ℝ) :
+    IsIsolatedInFibre (connectedComponent σ₀) (fun σ => σ.periodCoordinates ι G obj) τ := by
+  refine isIsolatedInFibre_of_determines hT fun E hE η _ hηZ hΨ => ?_
+  obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hE
+  exact eventually_isStableAt_of_mem_extremePoints hv hι hcob hne hfin hG obj t hsupp
+    (hS t ht) hZlin (hprim t ht) (hext t ht) hηZ hΨ
 
 end
 

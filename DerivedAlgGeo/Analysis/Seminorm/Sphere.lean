@@ -39,7 +39,8 @@ theorem exists_le_mul_norm_sum_basis {n : ℕ} (b : Module.Basis (Fin n) ℝ V) 
     exact h1.trans (mul_le_mul_of_nonneg_right
       (Finset.single_le_sum (fun k _ => norm_nonneg (f k)) (Finset.mem_univ k)) (norm_nonneg _))
   calc p u = p (∑ k, b.repr u k • b k) := by rw [b.sum_repr]
-    _ ≤ ∑ k, p (b.repr u k • b k) := Finset.le_sum_of_subadditive p (map_zero p).le (map_add_le_add p) _ _
+    _ ≤ ∑ k, p (b.repr u k • b k) :=
+        Finset.le_sum_of_subadditive p (map_zero p).le (map_add_le_add p) _ _
     _ = ∑ k, |b.repr u k| * p (b k) := by
         simp only [map_smul_eq_mul, Real.norm_eq_abs]
     _ ≤ ∑ k, (∑ k, ‖f k‖) * ‖u‖ * p (b k) :=
