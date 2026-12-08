@@ -46,10 +46,10 @@ def deformedSlicing
     σ.deformedPred_isClosedUnderIsomorphisms C W hr0 hr1 hW ε ψ
   zero_mem := fun ψ =>
     σ.deformedPred_of_isZero C W hr0 hr1 hW ε ψ (isZero_zero C)
-  shift_iff := fun ψ X => ⟨
+  shift_iff := fun _ _ => ⟨
     σ.deformedPred_shift_one C W hr0 hr1 hW,
     σ.deformedPred_of_shift_one C W hr0 hr1 hW⟩
-  hom_vanishing := fun ψ₁ ψ₂ A B hgap hA hB f =>
+  hom_vanishing := fun _ _ _ _ hgap hA hB f =>
     σ.hom_eq_zero_of_deformedPred C W hr0 hr1 hW
       hε hε2 hε8 hsin hA hB hgap f
   hn_exists := fun E => σ.deformedHN_exists C W hr0 hr1 hW

@@ -591,7 +591,7 @@ noncomputable def componentTopologicalLinearLocalModel
                 change TopologicalSpace.GenerateOpen (componentSeminormBasis C cc) B
                 exact TopologicalSpace.GenerateOpen.basic _ ⟨Zmap ⟨σ_x, hσ_x_cc⟩, r0, hr0, by
                   ext F
-                  change componentSeminormBall C cc (Zmap ⟨σ_x, hσ_x_cc⟩) r0 F ↔
+                  change F ∈ componentSeminormBall C cc (Zmap ⟨σ_x, hσ_x_cc⟩) r0 ↔
                     stabilitySeminorm C σ₀ (↑F - σ_x.Z) < ENNReal.ofReal r0
                   change
                     stabilitySeminorm C (componentRep C cc)

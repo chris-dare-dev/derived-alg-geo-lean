@@ -119,7 +119,7 @@ theorem strictShortExact_pullback_left
               rw [(Subobject.isPullback q B).w]
           _ = (m ≫ ((Subobject.pullback q).obj B).arrow) ≫ q := by simp
           _ = i ≫ q := by
-              let hiB : B.Factors (i ≫ q) := by
+              let _hiB : B.Factors (i ≫ q) := by
                 simpa [hiq] using (Subobject.factors_zero : B.Factors (0 : K ⟶ Q))
               rw [Subobject.factorThru_arrow]
           _ = 0 := hiq
