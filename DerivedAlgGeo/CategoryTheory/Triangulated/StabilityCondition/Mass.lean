@@ -3,6 +3,8 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Mass.Basic
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Mass.DirectSum
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Mass.Generator
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Mass.Subadditivity
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Mass.Uniqueness
 
@@ -23,7 +25,8 @@ None in this module. Its child `Mass/Basic.lean` defines
 ## Main results
 
 None; this module re-exports its children `Mass/Basic.lean`,
-`Mass/Subadditivity.lean` and `Mass/Uniqueness.lean`.
+`Mass/DirectSum.lean`, `Mass/Generator.lean`, `Mass/Subadditivity.lean` and
+`Mass/Uniqueness.lean`.
 
 ## Implementation notes
 

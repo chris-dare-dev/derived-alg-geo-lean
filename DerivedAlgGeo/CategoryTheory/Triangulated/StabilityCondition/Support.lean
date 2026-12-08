@@ -6,6 +6,8 @@ import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Defo
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.JordanHolder
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Semistable
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.LocallyFinite
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Lattice
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Near
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Transfer
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Divisorial
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Support.Predicate

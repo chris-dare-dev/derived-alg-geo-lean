@@ -4,11 +4,13 @@ Released under the MIT license.
 -/
 import DerivedAlgGeo.Analysis.Complex
 import DerivedAlgGeo.Analysis.Convex
+import DerivedAlgGeo.Analysis.StableNorm
 
 /-!
 # Analysis
 
-Neutral analysis on the complex plane: the upper half-planes and their
+Neutral analysis: the stable norm of a symmetric subadditive function, and on the
+complex plane the upper half-planes and their
 argument geometry, and the Euclidean theory of finite polygonal paths.
 
 ## Main definitions

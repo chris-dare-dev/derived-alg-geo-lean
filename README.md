@@ -72,17 +72,24 @@ placement rule and https://github.com/chris-dare-dev/derived-alg-geo-lean/wiki/A
   Organized by geometric object; geometric realizations of categorical
   interfaces live here with the object they are about.
 - `DerivedAlgGeo/CategoryTheory` — abelian, bicategorical, monoidal, and site
-  theory; triangulated categories with t-structures, stability conditions,
+  theory; triangulated categories with t-structures, stability conditions
+  (with the support constant and the stable norm of a stability condition,
+  stability conditions modulo the action of `ℂ`, the compact closure of
+  their co-ordinates with its autoequivalence action, mass additivity on
+  direct sums, and gluing along a semiorthogonal decomposition),
   dg enhancements, Grothendieck groups, and Fourier--Mukai kernels.
 - `DerivedAlgGeo/Algebra` — ring, module, and polynomial algebra; sheaves of
   modules on ringed sites under `Algebra/Category/ModuleCat/Sheaf`; derived
   categories, homotopy categories, dg categories, and spectral sequences
   under `Algebra/Homology`.
 - `DerivedAlgGeo/LinearAlgebra`, `RingTheory`, `Topology`,
-  `AlgebraicTopology` — reusable supporting mathematics at Mathlib's paths.
+  `AlgebraicTopology` — reusable supporting mathematics at Mathlib's paths;
+  `Topology/Compactification` has compactifications cut out by a positive
+  function, returns of a map, and the lifting of an open embedding.
 - `DerivedAlgGeo/Analysis` — the upper half-planes of `ℂ`, their argument
-  geometry, and finite polygonal paths with the perimeter comparison under
-  containment of vertex hulls. Neutral: nothing below it reaches a category, a
+  geometry, finite polygonal paths with the perimeter comparison under
+  containment of vertex hulls, and the stable norm of a symmetric subadditive
+  function with its extension from a lattice to a real vector space. Neutral: nothing below it reaches a category, a
   scheme or a stability condition, and `scripts/check_layering.py` keeps it
   that way.
 - `DerivedAlgGeo/Development` — exploratory code outside the stable umbrella.
