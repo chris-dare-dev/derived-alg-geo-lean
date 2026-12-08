@@ -5,6 +5,7 @@ Released under the MIT license.
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.EvenShift
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.Fibre
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.Geometric
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.Sheets
 
 /-! # Compactification of a component of stability conditions
 
