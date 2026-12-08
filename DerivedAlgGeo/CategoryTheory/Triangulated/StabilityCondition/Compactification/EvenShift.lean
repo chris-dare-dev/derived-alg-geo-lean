@@ -134,7 +134,7 @@ theorem mem_connectedComponent (h : IsEvenShiftOf η τ) : η ∈ connectedCompo
   exact ofComplex_smul_mem_connectedComponent _ τ
 
 /-- Even shifts do not change the co-ordinates. -/
-theorem periodCoordinates_eq {V : Type u''} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem periodCoordinates_eq {V : Type u''} [NormedAddCommGroup V]
     {S : Type u'''} (h : IsEvenShiftOf η τ) (ι : Λ →+ V) (G : C) (obj : S → C) :
     η.periodCoordinates ι G obj = τ.periodCoordinates ι G obj := by
   rw [← ComplexQuotient.coordinates_mk, ← ComplexQuotient.coordinates_mk, h.mk_eq]
