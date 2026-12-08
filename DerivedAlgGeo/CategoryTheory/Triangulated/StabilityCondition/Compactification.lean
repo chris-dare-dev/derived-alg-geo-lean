@@ -6,6 +6,7 @@ import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactifica
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.Fibre
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.Geometric
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.Sheets
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Compactification.StableFactors
 
 /-! # Compactification of a component of stability conditions
 
