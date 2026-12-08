@@ -151,6 +151,7 @@ theorem tendsto_stabilityMass_of_tendsto_periodCoordinates {ι : Λ →+ V} {G :
   refine this.congr fun i => ?_
   exact (stabilityMass_eq_of_Z_eq (hZ i) hG hx ι obj).symm
 
+omit [NormedSpace ℝ V] in
 /-- **Stable norms along a fibre.** Under the same hypotheses, the stable norms of `η i` converge
 pointwise to that of `τ`. -/
 theorem tendsto_stableNorm_of_tendsto_periodCoordinates {ι : Λ →+ V} {G : C}
