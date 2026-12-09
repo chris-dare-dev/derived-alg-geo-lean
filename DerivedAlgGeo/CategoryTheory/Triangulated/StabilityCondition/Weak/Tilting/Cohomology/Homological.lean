@@ -863,8 +863,7 @@ abbrev OriginalHeartCohomologyIsHomological (t : TStructure C) (n : ℤ) : Prop 
 
 /-- Degree-zero cohomology of any t-structure sends distinguished triangles
 to exact short complexes in the heart. -/
-@[implicit_reducible]
-private noncomputable def originalHeartCohFunctor_zero_isHomological
+private theorem originalHeartCohFunctor_zero_isHomological
     (t : TStructure C) :
     Functor.IsHomological (originalHeartCohFunctor t 0) := by
   letI : Functor.IsHomological (originalHeartH0primeFunctor t) :=
@@ -875,8 +874,7 @@ private noncomputable def originalHeartCohFunctor_zero_isHomological
 /-- Shifting the input before applying degree-zero heart cohomology preserves
 homologicality. The shifted distinguished triangle scales both maps in its
 short complex by the same unit `(-1)^n`, so exactness is unchanged. -/
-@[implicit_reducible]
-private noncomputable def shiftFunctorCompOriginalHeartH0IsHomological
+private theorem shiftFunctorCompOriginalHeartH0IsHomological
     (t : TStructure C) (n : ℤ) :
     Functor.IsHomological
       (shiftFunctor C n ⋙ originalHeartCohFunctor t 0) := by

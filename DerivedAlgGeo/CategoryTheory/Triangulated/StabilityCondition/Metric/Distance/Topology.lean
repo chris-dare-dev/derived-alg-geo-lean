@@ -159,7 +159,7 @@ theorem norm_phaseExp_sub_phaseExp_le (φ ψ : ℝ) :
         ≤ ‖Real.pi * (ψ - φ)‖ := by
           convert Real.norm_exp_I_mul_ofReal_sub_one_le
             (x := Real.pi * (ψ - φ)) using 1
-          all_goals norm_cast
+          norm_cast
     _ = Real.pi * |ψ - φ| := by
       rw [Real.norm_eq_abs, abs_mul, abs_of_pos Real.pi_pos]
 
@@ -491,7 +491,7 @@ theorem stabilityMass_toReal_le_of_mem_basisNhd_of_semistable
   have hsector' : Real.cos (Real.pi * ε) *
       (stabilityMass τ E).toReal ≤ ‖τ.charge E‖ := by
     convert hsector using 1
-    all_goals ring_nf
+    ring_nf
   have hsemi := semistableChargeBound_toReal C σ τ.Z
     (ne_top_of_lt (lt_trans hτ.1 ENNReal.ofReal_lt_top)) φ E hP hE
   have hsin : 0 < Real.sin (Real.pi * ε) :=
@@ -550,7 +550,7 @@ theorem stabilityMass_toReal_le_of_mem_basisNhd_of_semistable'
   have hsector' : Real.cos (Real.pi * ε) *
       (stabilityMass σ E).toReal ≤ ‖σ.charge E‖ := by
     convert hsector using 1
-    all_goals ring_nf
+    ring_nf
   have hsin0 : 0 < Real.sin (Real.pi * ε) :=
     Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.pi_pos hε)
       (by nlinarith [Real.pi_pos])
@@ -877,7 +877,9 @@ theorem exists_basisMassControl_lt {a : ℝ} (ha : 0 < a) :
     have hrev : ContinuousAt
         (fun x : ℝ ↦ 1 /
           (Real.cos (Real.pi * x) - Real.sin (Real.pi * x))) 0 :=
-      continuousAt_const.div (hcos.sub hsin) (by simp)
+      continuousAt_const.div (hcos.sub hsin) (by
+        show Real.cos (Real.pi * 0) - Real.sin (Real.pi * 0) ≠ 0
+        simp)
     exact (hfwd.log (by simp)).max (hrev.log (by simp))
   have hcontrol : {x : ℝ | basisMassControl x < a} ∈ 𝓝 0 := by
     exact hcont.preimage_mem_nhds (isOpen_Iio.mem_nhds (by simpa using ha))
