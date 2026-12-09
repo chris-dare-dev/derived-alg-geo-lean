@@ -21,9 +21,9 @@ Two inputs of `deformed` come from the support property.
 * **The radius.** `deformed` asks for a radius `ε₀ < 1/16` such that every thin
   interval of radius `4 ε₀` has finite length (`WideSectorFiniteLength`). Local
   finiteness alone gives some radius depending on `σ`. The support property gives
-  every `ε₀ ≤ 1/16` at once, because the proof of Remark 12.3 of BLMNPS bounds
-  strict chains in every interval of radius `1/4`
-  (`isStrictFiniteLength_of_hasSupportProperty`). This is the uniform step size
+  every `ε₀ ≤ 1/16` at once, because strict chains have finite length in
+  every interval of radius less than `1/2`
+  (`isStrictFiniteLength_of_hasSupportProperty_of_radius_lt_half`). This is the uniform step size
   that path lifting in Theorem 12.11 needs.
 * **The seminorm.** If `W` stays within `c ‖Z x‖` of `Z x` on the classes of
   semistable objects, then `‖W - Z‖_σ ≤ c`. For a normalized pair `(Q, Zlin)`
@@ -131,13 +131,9 @@ theorem wideSectorFiniteLength_of_hasSupportProperty
   intro t E
   have : Fact (t - 4 * ε₀ < t + 4 * ε₀) := ⟨by linarith⟩
   have : Fact ((t + 4 * ε₀) - (t - 4 * ε₀) ≤ 1) := ⟨by linarith⟩
-  have : Fact (t - 1 / 4 < t + 1 / 4) := ⟨by linarith⟩
-  have : Fact ((t + 1 / 4) - (t - 1 / 4) ≤ 1) := ⟨by linarith⟩
-  exact Slicing.IntervalCat.isFiniteLength_of_isStrictFiniteLength C σ.slicing
-    (interval_strictFiniteLength_of_inclusion C
-      (σ.slicing.intervalProp_mono C (by linarith) (by linarith))
-      (fun Y => σ.isStrictFiniteLength_of_hasSupportProperty κ hκ Zlin
-        (fun x => hZ (κ x)) hS t Y) E)
+  apply Slicing.IntervalCat.isFiniteLength_of_isStrictFiniteLength C σ.slicing
+  exact σ.isStrictFiniteLength_of_hasSupportProperty_of_radius_lt_half κ hκ Zlin
+    (fun x => hZ (κ x)) hS t (4 * ε₀) (by positivity) (by linarith) E
 
 /-- **Deformation of a stability condition with the support property.**
 
