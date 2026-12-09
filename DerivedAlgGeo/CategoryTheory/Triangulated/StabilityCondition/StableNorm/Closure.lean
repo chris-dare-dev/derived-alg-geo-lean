@@ -268,12 +268,12 @@ def lipschitzBall (c : ℝ) : Set (V → ℝ) :=
 
 omit [NormedSpace ℝ V] in
 theorem isClosed_lipschitzBall (c : ℝ) : IsClosed (lipschitzBall V c) := by
+  change IsClosed ({f : V → ℝ | f 0 = 0} ∩ {f : V → ℝ | ∀ u u', |f u - f u'| ≤ c * ‖u - u'‖})
   refine (isClosed_eq (continuous_apply 0) continuous_const).inter ?_
   have : {f : V → ℝ | ∀ u u', |f u - f u'| ≤ c * ‖u - u'‖} =
       ⋂ u, ⋂ u', {f | |f u - f u'| ≤ c * ‖u - u'‖} := by
     ext
     simp
-  change IsClosed {f : V → ℝ | ∀ u u', |f u - f u'| ≤ c * ‖u - u'‖}
   rw [this]
   exact isClosed_iInter fun u => isClosed_iInter fun u' =>
     isClosed_le (((continuous_apply u).sub (continuous_apply u')).abs) continuous_const

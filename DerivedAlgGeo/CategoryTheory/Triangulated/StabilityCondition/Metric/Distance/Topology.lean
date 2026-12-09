@@ -877,7 +877,9 @@ theorem exists_basisMassControl_lt {a : ℝ} (ha : 0 < a) :
     have hrev : ContinuousAt
         (fun x : ℝ ↦ 1 /
           (Real.cos (Real.pi * x) - Real.sin (Real.pi * x))) 0 :=
-      continuousAt_const.div (hcos.sub hsin) (by simp)
+      continuousAt_const.div (hcos.sub hsin) (by
+        show Real.cos (Real.pi * 0) - Real.sin (Real.pi * 0) ≠ 0
+        simp)
     exact (hfwd.log (by simp)).max (hrev.log (by simp))
   have hcontrol : {x : ℝ | basisMassControl x < a} ∈ 𝓝 0 := by
     exact hcont.preimage_mem_nhds (isOpen_Iio.mem_nhds (by simpa using ha))

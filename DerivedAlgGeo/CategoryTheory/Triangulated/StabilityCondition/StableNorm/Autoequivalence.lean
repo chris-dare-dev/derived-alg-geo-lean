@@ -147,7 +147,9 @@ theorem chargeScale_orbitRel (lam : Λ → Λ) (t : ℝ) {W W' : Λ → ℂ}
 /-- The action on charges modulo rotation, scaled by `t`: `[W] ↦ [x ↦ W (λ x) * t]`. -/
 def chargeAction (lam : Λ →+ Λ) (tW : ℝ × ChargeModRotation Λ) : ChargeModRotation Λ :=
   _root_.Quotient.lift (fun W => _root_.Quotient.mk _ fun x => W (lam x) * (tW.1 : ℂ))
-    (fun _ _ h => _root_.Quotient.sound (chargeScale_orbitRel lam tW.1 h)) tW.2
+    (fun _ _ h => by
+      apply _root_.Quotient.sound
+      exact chargeScale_orbitRel lam tW.1 h) tW.2
 
 @[simp]
 theorem chargeAction_mk (lam : Λ →+ Λ) (t : ℝ) (W : Λ → ℂ) :
@@ -448,8 +450,9 @@ theorem closure_subset_normalized (hG : ¬IsZero G) {Y : Type*} [TopologicalSpac
   obtain ⟨c, hc, hle⟩ := D.exists_le_actionDenom hG
   refine ⟨c, hc, fun y hy => ?_⟩
   have hclosed : IsClosed {y : Y | c ≤ actionDenom D.perm D.gen (m y) ∧
-      ∑ j, m y (D.gen j) = 1} :=
-    (isClosed_le continuous_const ((continuous_actionDenom _ _).comp hm)).inter
+      ∑ j, m y (D.gen j) = 1} := by
+    rw [Set.ofPred_and]
+    exact (isClosed_le continuous_const ((continuous_actionDenom _ _).comp hm)).inter
       (isClosed_eq (continuous_finsetSum _ fun _ _ => (continuous_apply _).comp hm)
         continuous_const)
   refine closure_minimal (fun y hy => ?_) hclosed hy

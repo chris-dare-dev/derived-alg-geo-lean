@@ -385,23 +385,21 @@ private theorem continuous_matrixOfCoordinates : Continuous matrixOfCoordinates 
 
 private theorem continuous_glTildeOfCoordinates_mat :
     Continuous fun c : GLTildeCoordinates => (glTildeOfCoordinates c).mat := by
+  have hm : Continuous fun c : GLTildeCoordinates => toMat (glTildeOfCoordinates c).mat := by
+    simpa only [glTildeOfCoordinates_mat] using continuous_matrixOfCoordinates
   rw [continuous_induced_rng, Units.continuous_iff]
   constructor
-  · change Continuous fun c => toMat (glTildeOfCoordinates c).mat
-    simpa only [glTildeOfCoordinates_mat] using continuous_matrixOfCoordinates
-  · have hr : Continuous fun c : GLTildeCoordinates => ((c.2.1 : ℝ)⁻¹) :=
-      ((continuous_subtype_val.comp (continuous_fst.comp continuous_snd)).inv₀
-        (fun c => ne_of_gt c.2.1.2))
-    have hd : Continuous fun c : GLTildeCoordinates => ((c.2.2.2 : ℝ)⁻¹) :=
-      ((continuous_subtype_val.comp
-        (continuous_snd.comp (continuous_snd.comp continuous_snd))).inv₀
-          (fun c => ne_of_gt c.2.2.2.2))
-    apply continuous_matrix
-    intro i j
-    fin_cases i <;> fin_cases j <;>
-      simp [glTildeOfCoordinates, liftedRotation, rotationGLPos, upperSectionZero,
-        upperGLPos, upperMatrixInv, rotationMatrix, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      fun_prop
+  · exact hm
+  · have hdet (c : GLTildeCoordinates) : (toMat (glTildeOfCoordinates c).mat).det ≠ 0 :=
+      (Matrix.isUnit_iff_isUnit_det _).mp (glTildeOfCoordinates c).mat.1.isUnit |>.ne_zero
+    have hinv : (fun c : GLTildeCoordinates =>
+        ((((glTildeOfCoordinates c).mat.1)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) =
+        fun c => (toMat (glTildeOfCoordinates c).mat).det⁻¹ •
+          (toMat (glTildeOfCoordinates c).mat).adjugate := by
+      funext c
+      rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv']
+      rfl
+    exact hinv ▸ (hm.matrix_det.inv₀ hdet).smul hm.matrix_adjugate
 
 @[simp]
 theorem glTildeOfCoordinates_coordinates (x : GLTilde) :

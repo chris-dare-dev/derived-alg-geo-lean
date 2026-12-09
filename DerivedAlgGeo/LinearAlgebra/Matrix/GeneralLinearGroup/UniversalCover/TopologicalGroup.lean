@@ -284,8 +284,9 @@ private theorem continuous_inv_shift_zero :
     Continuous fun x : GLTilde => (x⁻¹).shift.toOrderIso 0 := by
   have hc : Continuous fun c : GLTildeCoordinates =>
       coordinateShift (inverseUpperCoordinates c) (-c.1) :=
-    continuous_coordinateShift_uncurry.comp <|
-      continuous_inverseUpperCoordinates.prodMk (continuous_neg.comp continuous_fst)
+    (continuous_coordinateShift_uncurry.comp <|
+      continuous_inverseUpperCoordinates.prodMk (continuous_neg.comp continuous_fst)).congr
+        fun c => by simp only [Function.comp_apply]
   have h := hc.comp glTildeCoordinateHomeomorph.continuous
   convert h using 1
   funext x
