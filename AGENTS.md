@@ -18,6 +18,10 @@ reads a page as markdown at
 
 ## Mathematical ownership
 
+This public library formalizes theorems of the literature and the mathematics they require.
+Keep Lean proofs of the owner's original research results in the private research libraries.
+This boundary applies on branches as well as on `main`.
+
 Read the [ownership policy](https://github.com/chris-dare-dev/derived-alg-geo-lean/wiki/Architecture-Mathematical-Ownership) and the
 [placement procedure](https://github.com/chris-dare-dev/derived-alg-geo-lean/wiki/Architecture-Placement) before adding a public
 root, extending a known mixed module, or moving declarations.
