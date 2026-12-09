@@ -3,6 +3,7 @@ Copyright (c) 2026 Chris Dare. All rights reserved.
 Released under the MIT license.
 -/
 import DerivedAlgGeo.Analysis.Complex.HalfPlane
+import DerivedAlgGeo.Analysis.Complex.NormSum
 import DerivedAlgGeo.Analysis.Complex.PhaseGeometry
 import DerivedAlgGeo.Analysis.Complex.PhaseFiniteSums
 
