@@ -94,7 +94,7 @@ theorem IsMassBounding.exists_normalizedMasses_le {G : C} (hB : IsMassBounding v
   refine ⟨K, fun σ s => ⟨div_nonneg ENNReal.toReal_nonneg (stabilityMass_toReal_pos σ hG).le,
     (div_le_iff₀ (stabilityMass_toReal_pos σ hG)).2 (hK s σ)⟩⟩
 
-theorem isCompact_periodGraph [FiniteDimensional ℝ V] {G : C} (hB : IsMassBounding v G)
+theorem isCompact_periodGraph {G : C} (hB : IsMassBounding v G)
     (hG : ¬IsZero G) (hv : Function.Surjective v) {ι : Λ →+ V}
     (hι : StableNorm.HasBoundedCoordinates ι) (hcob : StableNorm.IsCobounded ι) (obj : S → C)
     (A : Set (ComplexQuotient C v)) : IsCompact (periodGraph G obj A) := by
@@ -108,7 +108,7 @@ theorem isCompact_periodGraph [FiniteDimensional ℝ V] {G : C} (hB : IsMassBoun
   exact (isCompact_closure_image_coordinates hB hG hv hι hcob obj A).image
     (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
 
-theorem isCompact_massClosure [FiniteDimensional ℝ V] {G : C} (hB : IsMassBounding v G)
+theorem isCompact_massClosure {G : C} (hB : IsMassBounding v G)
     (hG : ¬IsZero G) (hv : Function.Surjective v) {ι : Λ →+ V}
     (hι : StableNorm.HasBoundedCoordinates ι) (hcob : StableNorm.IsCobounded ι) (obj : S → C)
     (A : Set (ComplexQuotient C v)) : IsCompact (massClosure G obj A) := by
