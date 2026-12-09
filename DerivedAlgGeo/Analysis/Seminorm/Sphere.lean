@@ -16,6 +16,7 @@ the unit sphere converge.
 ## Main statements
 
 * `Seminorm.exists_le_mul_norm_sum_basis`: `p u ≤ M ‖u‖ ∑ₖ p (bₖ)` for a basis `b`.
+* `Seminorm.exists_le_mul_norm_of_finiteDimensional`: a seminorm is bounded by `G ‖·‖`.
 * `Seminorm.tendsto_sInf_image_sphere`: pointwise convergence of seminorms gives convergence of
   their infima on the unit sphere.
 -/
@@ -46,6 +47,15 @@ theorem exists_le_mul_norm_sum_basis {n : ℕ} (b : Module.Basis (Fin n) ℝ V) 
     _ ≤ ∑ k, (∑ k, ‖f k‖) * ‖u‖ * p (b k) :=
         Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_right (hcoord k) (apply_nonneg _ _)
     _ = (∑ k, ‖f k‖) * ‖u‖ * ∑ k, p (b k) := by rw [Finset.mul_sum]
+
+/-- A seminorm on a finite-dimensional space is bounded by a multiple of the norm. -/
+theorem exists_le_mul_norm_of_finiteDimensional (p : Seminorm ℝ V) :
+    ∃ G : ℝ, 0 ≤ G ∧ ∀ u, p u ≤ G * ‖u‖ := by
+  obtain ⟨M, hM, h⟩ := exists_le_mul_norm_sum_basis (Module.finBasis ℝ V)
+  refine ⟨M * ∑ k, p (Module.finBasis ℝ V k),
+    mul_nonneg hM (Finset.sum_nonneg fun k _ => apply_nonneg _ _), fun u => ?_⟩
+  have := h p u
+  linarith [mul_right_comm M ‖u‖ (∑ k, p (Module.finBasis ℝ V k))]
 
 omit [FiniteDimensional ℝ V] in
 /-- A seminorm bounded by `L ‖·‖` is `L`-Lipschitz. -/

@@ -211,6 +211,25 @@ theorem exists_stableFactors_of_not_isStableAt (σ : StabilityCondition.WithClas
       rw [stabilityMass_toReal_eq_sum σ F]
       exact Finset.sum_congr rfl fun j _ => hnf j
 
+/-- **The stable factors of an object.** Every object `E` has a list of stable objects, each with
+its phase, whose classes add up to the class of `E` and whose charges have norms adding up to the
+mass `m_σ(E)`. -/
+theorem exists_stableFactors (σ : StabilityCondition.WithClassMap C v) (E : C) :
+    ∃ l : List (ℝ × C), (∀ p ∈ l, σ.slicing.IsStableAt p.1 p.2) ∧
+      (l.map fun p => classOf C v p.2).sum = classOf C v E ∧
+      (l.map fun p => ‖σ.charge p.2‖).sum = (stabilityMass σ E).toReal := by
+  by_cases hE : IsZero E
+  · refine ⟨[], by simp, ?_, ?_⟩
+    · simp [classOf_isZero C v hE]
+    · simp [(stabilityMass_eq_zero_iff σ E).2 hE]
+  by_cases hst : ∃ ψ, σ.slicing.IsStableAt ψ E
+  · obtain ⟨ψ, hψ⟩ := hst
+    refine ⟨[(ψ, E)], by simpa using hψ, by simp, ?_⟩
+    simp [stabilityMass_toReal_eq_norm_charge σ hψ.1]
+  · push Not at hst
+    obtain ⟨l, -, hl⟩ := σ.exists_stableFactors_of_not_isStableAt hE hst
+    exact ⟨l, hl⟩
+
 end StabilityCondition.WithClassMap
 
 end
