@@ -9,6 +9,7 @@ import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Semi
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.LocallyFinite
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Lattice
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Near
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.QuantitativeDeformation
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Transfer
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.Divisorial
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Weak.Support.Predicate

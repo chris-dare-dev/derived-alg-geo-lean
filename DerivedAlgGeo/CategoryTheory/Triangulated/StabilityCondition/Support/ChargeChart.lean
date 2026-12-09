@@ -63,6 +63,52 @@ theorem StabilityCondition.WithClassMap.stabilitySeminorm_lt_top_of_latticeSuppo
   exact (T.le_opNorm _).trans (mul_le_mul_of_nonneg_left
     (hb _ (σ.class_mem_semistableClasses hP hE)) (norm_nonneg _))
 
+omit [IsTriangulated C] in
+/-- In finite dimension, finiteness of the Bridgeland seminorm of every charge gives
+the support inequality along any additive class map to a real normed space. -/
+theorem StabilityCondition.WithClassMap.hasSupportPropertyAlong_of_finiteSeminorm
+    (σ : StabilityCondition.WithClassMap C v) (ι : Λ →+ V)
+    (h : ∀ U : Λ →+ ℂ, stabilitySeminorm C σ U < ⊤) : σ.HasSupportPropertyAlong ι := by
+  classical
+  let b := Module.finBasis ℝ V
+  let U (i : Fin (Module.finrank ℝ V)) : Λ →+ ℂ :=
+    Complex.ofRealHom.toAddMonoidHom.comp ((b.coord i).toAddMonoidHom.comp ι)
+  let K (i : Fin (Module.finrank ℝ V)) := (stabilitySeminorm C σ (U i)).toReal
+  have hK i : 0 ≤ K i := ENNReal.toReal_nonneg
+  refine ⟨1 + ∑ i, K i * ‖b i‖, by positivity, ?_⟩
+  rintro _ ⟨φ, E, hP, hE, rfl⟩
+  let x := classOf C v E
+  have hb i : ‖b.repr (ι x) i‖ ≤ K i * ‖σ.Z x‖ := by
+    have hh := ratio_le_stabilitySeminorm C σ (U i) hP hE
+    rw [← ENNReal.ofReal_toReal (h (U i)).ne] at hh
+    have hratio := (ENNReal.ofReal_le_ofReal_iff (hK i)).mp hh
+    have hnorm := (div_le_iff₀ (charge_norm_pos C σ hP hE)).mp hratio
+    simpa [U, x, Module.Basis.coord_apply] using hnorm
+  calc ‖ι x‖ = ‖∑ i, b.repr (ι x) i • b i‖ := congrArg norm (b.sum_repr (ι x)).symm
+    _ ≤ ∑ i, ‖b.repr (ι x) i • b i‖ := norm_sum_le _ _
+    _ ≤ ∑ i, (K i * ‖b i‖) * ‖σ.Z x‖ := by
+      refine Finset.sum_le_sum fun i _ ↦ ?_
+      rw [norm_smul, mul_right_comm]
+      exact mul_le_mul_of_nonneg_right (hb i) (norm_nonneg _)
+    _ ≤ (1 + ∑ i, K i * ‖b i‖) * ‖σ.Z x‖ := by
+      rw [← Finset.sum_mul]
+      exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
+
+/-- The support property on the real span of the class lattice holds everywhere on a
+connected component once it holds at one point. -/
+theorem StabilityCondition.WithClassMap.hasLatticeSupport_of_connected
+    (σ τ : StabilityCondition.WithClassMap C v) (e : (ℝ ⊗[ℤ] Λ) ≃ₗ[ℝ] V)
+    (hs : σ.HasSupportPropertyAlong
+      (e.toAddMonoidHom.comp (TensorProduct.mk ℤ ℝ Λ 1).toAddMonoidHom))
+    (h : ConnectedComponents.mk σ = ConnectedComponents.mk τ) :
+    τ.HasSupportPropertyAlong
+      (e.toAddMonoidHom.comp (TensorProduct.mk ℤ ℝ Λ 1).toAddMonoidHom) := by
+  apply τ.hasSupportPropertyAlong_of_finiteSeminorm
+  intro U
+  change U ∈ finiteSeminormSubgroup C τ
+  rw [← finiteSeminormSubgroup_eq_of_connected C σ τ h]
+  exact σ.stabilitySeminorm_lt_top_of_latticeSupport e hs U
+
 /-- In the presence of lattice support, the charge map on the component is a local
 homeomorphism to all charges, in coordinates on any finite integral basis. -/
 theorem StabilityCondition.WithClassMap.isLocalHomeomorph_chargeCoordinates_of_latticeSupport
