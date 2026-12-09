@@ -73,19 +73,16 @@ placement rule and https://github.com/chris-dare-dev/derived-alg-geo-lean/wiki/A
   interfaces live here with the object they are about.
 - `DerivedAlgGeo/CategoryTheory` — abelian, bicategorical, monoidal, and site
   theory; triangulated categories with t-structures, stability conditions
-  (with the support constant and the stable norm of a stability condition,
-  stability conditions modulo the action of `ℂ`, the compact closure of
-  their co-ordinates with its autoequivalence action, mass additivity on
-  direct sums, and gluing along a semiorthogonal decomposition),
+  (with the support constant, stability conditions modulo the action of `ℂ`,
+  mass additivity on direct sums, and gluing along a semiorthogonal
+  decomposition),
   dg enhancements, Grothendieck groups, and Fourier--Mukai kernels.
 - `DerivedAlgGeo/Algebra` — ring, module, and polynomial algebra; sheaves of
   modules on ringed sites under `Algebra/Category/ModuleCat/Sheaf`; derived
   categories, homotopy categories, dg categories, and spectral sequences
   under `Algebra/Homology`.
 - `DerivedAlgGeo/LinearAlgebra`, `RingTheory`, `Topology`,
-  `AlgebraicTopology` — reusable supporting mathematics at Mathlib's paths;
-  `Topology/Compactification` has compactifications cut out by a positive
-  function, returns of a map, and the lifting of an open embedding.
+  `AlgebraicTopology` — reusable supporting mathematics at Mathlib's paths.
 - `DerivedAlgGeo/Analysis` — the upper half-planes of `ℂ`, their argument
   geometry, finite polygonal paths with the perimeter comparison under
   containment of vertex hulls, and the stable norm of a symmetric subadditive
