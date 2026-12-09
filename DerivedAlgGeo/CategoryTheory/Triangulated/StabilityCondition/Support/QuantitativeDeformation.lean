@@ -4,6 +4,7 @@ Released under the MIT license.
 -/
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Support.ChargeChart
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.SharpComparison
+import DerivedAlgGeo.LinearAlgebra.Lattice.RealSpan
 
 /-!
 # Quantitative deformation for a class lattice
@@ -152,5 +153,25 @@ theorem existsUnique_nearby_of_latticeSupport
   refine ⟨τ, hτ, hb.2, σ.hasLatticeSupport_of_connected τ e hs hc.symm, hc, ?_⟩
   intro υ hυ hd
   exact σ.eq_of_same_Z_of_mem_basisNhd C hε hε8 ⟨hυ ▸ hnear, hd⟩ hb (hυ.trans hτ.symm)
+
+/-- The quantitative deformation theorem for a finite free class lattice. The support
+inequality on its real span supplies uniform finite length and the integral lattice has
+discrete image in every normed realization of this span. -/
+theorem existsUnique_nearby_of_finiteFreeLatticeSupport
+    [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (σ : WithClassMap C v) (e : (ℝ ⊗[ℤ] Λ) ≃ₗ[ℝ] V)
+    (hs : σ.HasSupportPropertyAlong
+      (e.toAddMonoidHom.comp (TensorProduct.mk ℤ ℝ Λ 1).toAddMonoidHom))
+    (W : Λ →+ ℂ) {ε : ℝ} (hε : 0 < ε) (hε8 : ε < 1 / 8)
+    (hnear : stabilitySeminorm C σ (W - σ.Z) < ENNReal.ofReal (Real.sin (Real.pi * ε))) :
+    ∃ τ : WithClassMap C v, τ.Z = W ∧ slicingDist C σ.slicing τ.slicing < ENNReal.ofReal ε ∧
+      τ.HasSupportPropertyAlong
+        (e.toAddMonoidHom.comp (TensorProduct.mk ℤ ℝ Λ 1).toAddMonoidHom) ∧
+      ConnectedComponents.mk τ = ConnectedComponents.mk σ ∧
+      ∀ υ : WithClassMap C v, υ.Z = W → slicingDist C σ.slicing υ.slicing < ENNReal.ofReal ε →
+        υ = τ :=
+  σ.existsUnique_nearby_of_latticeSupport C e
+    ((Module.finBasis ℤ Λ).discreteTopology_range_realSpan e) hs W hε hε8 hnear
 
 end CategoryTheory.Triangulated.StabilityCondition.WithClassMap
