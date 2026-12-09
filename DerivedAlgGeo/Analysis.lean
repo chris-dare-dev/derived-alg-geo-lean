@@ -4,14 +4,12 @@ Released under the MIT license.
 -/
 import DerivedAlgGeo.Analysis.Complex
 import DerivedAlgGeo.Analysis.Convex
-import DerivedAlgGeo.Analysis.Seminorm
 import DerivedAlgGeo.Analysis.StableNorm
 
 /-!
 # Analysis
 
-Neutral analysis: the stable norm of a symmetric subadditive function, convergence of seminorms
-on a finite-dimensional space, and on the
+Neutral analysis: the stable norm of a symmetric subadditive function, and on the
 complex plane the upper half-planes and their
 argument geometry, and the Euclidean theory of finite polygonal paths.
 
