@@ -135,7 +135,7 @@ theorem shiftTwoPair_act_eq_deck_neg_one (v : K₀ C →+ Λ)
     rw [deckShift_neg_one_inv_apply]
     have h := σ.slicing.shift_int C (φ + 2) X (-2)
     convert h.symm using 1
-    all_goals norm_num
+    norm_num
   · ext y
     change σ.Z y = actC (deck (-1)).mat (σ.Z y)
     simp

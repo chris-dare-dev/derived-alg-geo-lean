@@ -148,7 +148,7 @@ theorem GLTilde.continuous_ofComplex :
     intro z
     simp only [glTildeCoordinates, alignedMatrix_ofComplex, GLTilde.ofComplex_shift_apply,
       zero_add]
-    simp
+    rfl
   refine continuous_induced_rng.2 ?_
   have : (glTildeCoordinateEquiv ∘ fun z : ℂ => GLTilde.ofComplex (Multiplicative.ofAdd z)) =
       fun z : ℂ => ((z.re, ⟨_, hpos z⟩, 0, ⟨_, hpos z⟩) : GLTildeCoordinates) := by

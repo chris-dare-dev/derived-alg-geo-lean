@@ -109,7 +109,7 @@ theorem slicingDist_smul_le_of_displacement (x : GLTilde)
             (x.shift.toOrderIso (τ.slicing.phiPlus C E hE) -
               τ.slicing.phiPlus C E hE)| := by
                 congr 1
-                all_goals ring
+                ring
       _ ≤ |σ.slicing.phiPlus C E hE - τ.slicing.phiPlus C E hE| +
           |x.shift.toOrderIso (τ.slicing.phiPlus C E hE) -
             τ.slicing.phiPlus C E hE| := abs_sub _ _
@@ -130,7 +130,7 @@ theorem slicingDist_smul_le_of_displacement (x : GLTilde)
             (x.shift.toOrderIso (τ.slicing.phiMinus C E hE) -
               τ.slicing.phiMinus C E hE)| := by
                 congr 1
-                all_goals ring
+                ring
       _ ≤ |σ.slicing.phiMinus C E hE - τ.slicing.phiMinus C E hE| +
           |x.shift.toOrderIso (τ.slicing.phiMinus C E hE) -
             τ.slicing.phiMinus C E hE| := abs_sub _ _

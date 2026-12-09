@@ -92,7 +92,7 @@ theorem stabilityMass_triangle_le_of_obj₁_phase_one
     σ.slicing.leProp_of_semistable C h₁ (by norm_num)
   have hAshiftP : σ.slicing.P 2 (T.obj₁⟦(1 : ℤ)⟧) := by
     convert (σ.slicing.shift_int C 1 T.obj₁ 1).mp h₁ using 1
-    all_goals norm_num
+    norm_num
   have hAshiftgt0 : σ.slicing.gtProp C 0 (T.obj₁⟦(1 : ℤ)⟧) :=
     σ.slicing.gtProp_of_semistable C hAshiftP (by norm_num)
   have hAshiftle2 : σ.slicing.leProp C 2 (T.obj₁⟦(1 : ℤ)⟧) :=
@@ -171,7 +171,7 @@ theorem stabilityMass_triangle_le_of_obj₁_phase_one
     exact σ.slicing.gtProp_anti C (by norm_num : (0 : ℝ) ≤ 3)
       (Fhigh⟦(1 : ℤ)⟧) (by
         convert h using 1
-        all_goals norm_num)
+        norm_num)
   have hEampgt0 : σ.slicing.gtProp C 0 Eamp := by
     exact σ.slicing.gtProp_of_triangle C 0 hEposgtP hFhighShiftP
       (rot_of_distTriang HE hHE)
@@ -203,7 +203,7 @@ theorem stabilityMassSemistableLeftTriangleInequality :
   have hrot : (liftedRotation θ • σ).slicing.P 1 T.obj₁ := by
     change σ.slicing.P (1 - θ) T.obj₁
     convert h₁ using 1
-    all_goals simp [θ]
+    simp [θ]
   have h := stabilityMass_triangle_le_of_obj₁_phase_one
     (liftedRotation θ • σ) T hT hrot
   simpa using h
