@@ -55,7 +55,13 @@ jobs:
   # `scripts/`, `.github/` and every Lean file stay out of it on purpose.
   # cache-warm.yml ignores the same paths; change the two together.
   changes:
-    runs-on: ${{ vars.OWNER_CI_RUNS_ON && fromJSON(vars.OWNER_CI_RUNS_ON) || 'ubuntu-latest' }}
+    # The private literature mirror and the owner's personal account have stable GitHub IDs.
+    # GitHub records the original actor separately from the person requesting a rerun.
+    runs-on: &owner_lane >-
+      ${{ github.repository_id == '1450006551' && github.event.repository.private &&
+          github.actor_id == '234062931' && github.triggering_actor == 'chris-dare-dev' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          vars.OWNER_CI_RUNS_ON && fromJSON(vars.OWNER_CI_RUNS_ON) || 'ubuntu-latest' }}
     timeout-minutes: 10
     outputs:
       build: ${{ steps.classify.outputs.build }}
@@ -111,22 +117,10 @@ jobs:
     # Skipped only on the classifier's positive `false`. An empty output runs
     # the build.
     if: ${{ needs.changes.outputs.build != 'false' }}
-    # Every event in this public repository uses hosted Ubuntu. The owner's
-    # self-hosted runners are registered ONLY to the private mirror
-    # chris-dare-dev/derived-alg-geo-lean-ci, which sets the repository variable
-    # OWNER_CI_RUNS_ON to a JSON label list such as ["self-hosted","owner-ci"].
-    # This repository leaves it unset, and so does every fork, so the expression
-    # falls back to ubuntu-latest. A fork pull request reads the BASE
-    # repository's variables, so it falls back too.
-    #
-    # The expression is NOT the trust boundary: a pull request can edit its own
-    # copy of this file, `runs-on` included. The boundary is that no runner is
-    # registered here, so a pull request that asks for `self-hosted` gets no
-    # runner and stays queued. Keep the registration count at zero.
-    runs-on: ${{ vars.OWNER_CI_RUNS_ON && fromJSON(vars.OWNER_CI_RUNS_ON) || 'ubuntu-latest' }}
-    # Keyed on the same variable, with the same fallback: 90 minutes here and in
-    # every fork, 180 on the owner's runners in the mirror, where a cold build
-    # (after a Mathlib bump, say) does not fit in 90.
+    # Public pull requests and merge groups use hosted Ubuntu. GitHub's runner group
+    # restricts the owner hardware to selected private repositories.
+    runs-on: *owner_lane
+    # A cold build on the mirror can need the longer timeout after a Mathlib bump.
     timeout-minutes: ${{ vars.OWNER_CI_RUNS_ON && 180 || 90 }}
 
     defaults:
@@ -533,7 +527,7 @@ jobs:
     # worse than a skip.
     if: ${{ !cancelled() }}
     # Routed like `build`, for the same private-minutes reason.
-    runs-on: ${{ vars.OWNER_CI_RUNS_ON && fromJSON(vars.OWNER_CI_RUNS_ON) || 'ubuntu-latest' }}
+    runs-on: *owner_lane
     steps:
       - name: Every required job succeeded
         # Through `env`, not interpolated into the script. Workflow expressions
