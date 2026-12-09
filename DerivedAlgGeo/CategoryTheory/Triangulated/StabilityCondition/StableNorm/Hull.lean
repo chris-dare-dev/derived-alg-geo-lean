@@ -268,7 +268,8 @@ theorem stableNorm_eq_sInf_costs [FiniteDimensional ℝ V]
   have hspan : affineSpan ℝ (σ.unitClasses ι A) = ⊤ := by
     have hO' : affineSpan ℝ O = ⊤ := by
       rw [← interior_convexHull_nonempty_iff_affineSpan_eq_top]
-      exact ⟨0, interior_mono (subset_convexHull ℝ O) (hO.mem_nhds h0O |> mem_interior_iff_mem_nhds.2)⟩
+      exact ⟨0, interior_mono (subset_convexHull ℝ O)
+        (mem_interior_iff_mem_nhds.2 (hO.mem_nhds h0O))⟩
     refine eq_top_iff.2 (hO' ▸ affineSpan_le.2 (hOcl.trans (closure_minimal ?_
       (AffineSubspace.closed_of_finiteDimensional _))))
     exact convexHull_min (subset_affineSpan ℝ _) (AffineSubspace.convex _)

@@ -52,7 +52,8 @@ variable {S : Type u'''}
 mass of `G`, on stability conditions modulo `ℂ`. -/
 def ComplexQuotient.periods (G : C) (obj : S → C) :
     ComplexQuotient C v → (S → ℝ) × ChargeModRotation Λ :=
-  ComplexQuotient.lift (fun σ => (σ.normalizedMasses G obj, _root_.Quotient.mk _ (σ.normalizedCharge G)))
+  ComplexQuotient.lift
+    (fun σ => (σ.normalizedMasses G obj, _root_.Quotient.mk _ (σ.normalizedCharge G)))
     fun z σ => by
       simp only [normalizedMasses_ofComplex_smul, normalizedCharge_ofComplex_smul]
       congr 1
