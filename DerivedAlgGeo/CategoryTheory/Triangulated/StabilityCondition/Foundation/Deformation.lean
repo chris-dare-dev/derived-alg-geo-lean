@@ -38,6 +38,7 @@ import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.D
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.PullbackCokernel
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.RelativePhase
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.SeminormComparison
+import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.SharpComparison
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.SkewedStability
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.SlicingDistance
 import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.Deformation.StabilitySeminorm
@@ -49,7 +50,7 @@ import DerivedAlgGeo.CategoryTheory.Triangulated.StabilityCondition.Foundation.D
 /-!
 # Deformation of stability conditions — umbrella
 
-Re-exports the `Foundation.Deformation` leaves. At 43 files this is the largest
+Re-exports the `Foundation.Deformation` leaves. This is the largest
 single directory in the library and it had no same-named umbrella, which is why
 `Foundation.lean` reached it through 34 flat leaf imports.
 
