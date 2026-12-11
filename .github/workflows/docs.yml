@@ -61,7 +61,11 @@ jobs:
   build:
     needs: check
     if: needs.check.outputs.should-build == 'true'
-    runs-on: ubuntu-latest
+    # Pinned, not `ubuntu-latest`. On the ubuntu-26.04 image the doc build runs out of memory:
+    # every `srcUri.github` target dies with `resource exhausted (error code: 12)` while the
+    # same Lean sources and toolchain built cleanly on ubuntu-24.04. Move this forward once a doc
+    # build passes on the newer image.
+    runs-on: ubuntu-24.04
     # doc-gen4 documents every file reachable from the target, which here means a large part
     # of Mathlib as well as DerivedAlgGeo. Expect this to be slow. The cap is a runaway guard, not
     # an expectation.
