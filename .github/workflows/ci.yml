@@ -55,13 +55,7 @@ jobs:
   # `scripts/`, `.github/` and every Lean file stay out of it on purpose.
   # cache-warm.yml ignores the same paths; change the two together.
   changes:
-    # The private literature mirror and the owner's personal account have stable GitHub IDs.
-    # GitHub records the original actor separately from the person requesting a rerun.
-    runs-on: &owner_lane >-
-      ${{ github.repository_id == '1450006551' && github.event.repository.private &&
-          github.actor_id == '234062931' && github.triggering_actor == 'chris-dare-dev' &&
-          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-          vars.OWNER_CI_RUNS_ON && fromJSON(vars.OWNER_CI_RUNS_ON) || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       build: ${{ steps.classify.outputs.build }}
@@ -70,8 +64,6 @@ jobs:
         with:
           # The classifier diffs from a merge base.
           fetch-depth: 0
-          # Keeps `.lake` on the self-hosted lane; see checkout in `build`.
-          clean: false
 
       - name: Does this change need the Lean build
         id: classify
@@ -117,70 +109,24 @@ jobs:
     # Skipped only on the classifier's positive `false`. An empty output runs
     # the build.
     if: ${{ needs.changes.outputs.build != 'false' }}
-    # Public pull requests and merge groups use hosted Ubuntu. GitHub's runner group
-    # restricts the owner hardware to selected private repositories.
-    runs-on: *owner_lane
-    # A cold build on the mirror can need the longer timeout after a Mathlib bump.
-    timeout-minutes: ${{ vars.OWNER_CI_RUNS_ON && 180 || 90 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
 
     defaults:
       run:
         shell: bash
     steps:
-      # Four services share 16 logical CPUs. Three Lean processes per job
-      # reserve nominal CPU headroom for the desktop; systemd also bounds
-      # aggregate CPU and memory. Hosted jobs retain their normal defaults.
-      - name: Cap Lake's concurrency on the self-hosted lane
-        env:
-          LANE: ${{ runner.environment }}
-        run: |
-          set -euo pipefail
-          echo "runner.environment=${LANE:-<empty>}"
-          if [ "${LANE:-}" = "self-hosted" ]; then
-            echo "LEAN_NUM_THREADS=3" >> "$GITHUB_ENV"
-            echo "capped Lake at 3 concurrent lean processes for the rest of this job"
-          else
-            echo "hosted runner: leaving LEAN_NUM_THREADS at its default"
-          fi
-
       - uses: actions/checkout@v4
         id: checkout
         with:
-          # A diff base is needed by "What changed" below. On the self-hosted
-          # lane the repository is already present, so this costs a fetch, not a
-          # clone.
+          # A diff base is needed by "What changed" below.
           fetch-depth: 0
-          # `clean: false` keeps `.lake` on the self-hosted lane, which is that
-          # lane's reason to exist. checkout defaults to clean: true, which runs
-          # `git clean -ffdx`; the -x removes ignored files, `.lake` among them,
-          # so every run would re-clone Mathlib, re-fetch its cache and rebuild
-          # from nothing. The next step does the rest of what clean would have
-          # done.
-          clean: false
-
-      # Exactly what checkout's clean: true would have done, minus `.lake`.
-      #
-      # `clean: false` ALONE IS NOT SAFE HERE and this step is not optional
-      # tidiness. Two things break without it:
-      #
-      #   * Untracked leftovers from an earlier run would survive into this one.
-      #   * checkout's clean also does `git reset --hard`; skipping it would let
-      #     a modified tracked file survive from a previous branch.
-      #
-      # Keeping `.lake` also keeps orphaned artifacts; the "Prune orphaned build
-      # artifacts" step below removes them.
-      - name: Reset the tree, keeping .lake
-        run: |
-          set -euo pipefail
-          git reset --hard
-          git clean -ffdx -e .lake
-          echo "kept: $(du -sh .lake 2>/dev/null | cut -f1 || echo 'no .lake yet')"
 
       - name: Foundation import boundary
         run: python3 scripts/check_foundation_import_boundary.py
 
-      # Build-output cache. The self-hosted runners keep `.lake` between runs; a
-      # hosted job starts cold, and `.lake/build` is the part worth restoring.
+      # Build-output cache. A hosted job starts cold, and `.lake/build` is the
+      # part worth restoring.
       #
       # Only `.lake/build` is cached. Mathlib's build, several GB, must never go
       # in here: GitHub's per-repository cache budget is 10 GB total, so one
@@ -213,7 +159,7 @@ jobs:
       #
       # lake's traces rebuild anything out of date, but lake never deletes the
       # artifacts of a source that is gone, so a `.lake/build` restored from
-      # `main`, or kept on a self-hosted runner, holds `.olean` and `.ilean`
+      # `main` holds `.olean` and `.ilean`
       # files for modules this branch does not have, which anything reading
       # `.lake/build` as a description of what exists would then see.
       #
@@ -223,8 +169,7 @@ jobs:
       # effect is a rebuild, not a wrong answer.
       #
       # Scoped to `DerivedAlgGeo/`, where the artifact path maps to the source
-      # path directly. Runs on both lanes: a persistent `.lake` accumulates
-      # orphans the same way a restored one does.
+      # path directly.
       - name: Prune orphaned build artifacts
         run: |
           set -euo pipefail
@@ -245,9 +190,8 @@ jobs:
           echo "pruned $pruned orphaned artifact pair(s)"
 
       # use-github-cache is OFF. Left at its default it writes all of `.lake`,
-      # several GB per entry, under keys no later job reads: a self-hosted
-      # runner already keeps its own `.lake`, and a `pull_request` entry is
-      # scoped to `refs/pull/N/merge`, readable only by re-runs of that same
+      # several GB per entry, under keys no later job reads: a `pull_request`
+      # entry is scoped to `refs/pull/N/merge`, readable only by re-runs of that same
       # pull request. Each such write LRU-evicts something useful from the 10 GB
       # budget, the `.lake/build` entry above included. `use-mathlib-cache`
       # stays on: Mathlib's oleans come from the Lean community cache at no
@@ -526,8 +470,7 @@ jobs:
     # cancelled run: a green `ci` over a build that never finished is strictly
     # worse than a skip.
     if: ${{ !cancelled() }}
-    # Routed like `build`, for the same private-minutes reason.
-    runs-on: *owner_lane
+    runs-on: ubuntu-latest
     steps:
       - name: Every required job succeeded
         # Through `env`, not interpolated into the script. Workflow expressions
