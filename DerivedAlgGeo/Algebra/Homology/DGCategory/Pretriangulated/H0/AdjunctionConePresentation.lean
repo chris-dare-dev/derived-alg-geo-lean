@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chris Dare. All rights reserved.
-Released under the MIT license.
+Released under the MITNC-1.1 license, as described in the file LICENSE.md.
 -/
 import DerivedAlgGeo.Algebra.Homology.DGCategory.AdjunctionH0Presentation
 import DerivedAlgGeo.Algebra.Homology.DGCategory.Pretriangulated.H0.AdjunctionCone

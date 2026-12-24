@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chris Dare. All rights reserved.
-Released under the MIT license.
+Released under the MITNC-1.1 license, as described in the file LICENSE.md.
 -/
 -- Everything below needs only `Modules.Tensor.Basic`, not `Divisors.Determinant`; the bridge
 -- to `LineBundleData` lives in `Divisors.LineBundleDual`, which keeps `Dual` off

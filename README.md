@@ -3,7 +3,7 @@
 [![CI](https://github.com/chris-dare-dev/derived-alg-geo-lean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/chris-dare-dev/derived-alg-geo-lean/actions/workflows/ci.yml)
 [![Documentation](https://github.com/chris-dare-dev/derived-alg-geo-lean/actions/workflows/docs.yml/badge.svg)](https://chris-dare-dev.github.io/derived-alg-geo-lean/)
 [![Lean](https://img.shields.io/badge/Lean-v4.35.0-blue.svg)](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
-[![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue.svg)](LICENSE.md)
+[![License](https://img.shields.io/badge/license-MITNC--1.1%20%2F%20Apache--2.0-blue.svg)](LICENSE.md)
 
 `DerivedAlgGeo` is a Lean 4 library for derived algebraic geometry. Its current
 scope includes coherent sheaves and cohomology, dg and derived categories,
@@ -99,6 +99,6 @@ The enforced dependency contract is documented in
 
 ## License
 
-Repository-authored work is MIT-licensed. A small number of files derived from
+Repository-authored work is licensed under MITNC-1.1 (source-available). A small number of files derived from
 Mathlib or earlier Apache-2.0 work retain that license and attribution. See
 [LICENSE.md](LICENSE.md) for the complete scope and notices.
